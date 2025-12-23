@@ -10,10 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_22_193629) do
-  create_table "tdodos", force: :cascade do |t|
+ActiveRecord::Schema[8.0].define(version: 2025_12_23_093104) do
+  create_table "projects", force: :cascade do |t|
     t.string "name"
-    t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
