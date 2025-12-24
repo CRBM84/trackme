@@ -1,27 +1,32 @@
-<div id="<%= dom_id todo %>">
-  <p>
-    <strong>Name:</strong>
-    <%= todo.name %>
+<div id="<%= dom_id todo %>" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-4">
+  <p class="flex items-start">
+    <strong class="text-sm font-semibold text-gray-500 w-32 flex-shrink-0">Name:</strong>
+    <span class="text-gray-900 font-medium"><%= todo.name %></span>
   </p>
 
-  <p>
-    <strong>Description:</strong>
-    <%= todo.description %>
+  <p class="flex items-start">
+    <strong class="text-sm font-semibold text-gray-500 w-32 flex-shrink-0">Description:</strong>
+    <span class="text-gray-700"><%= todo.description %></span>
   </p>
 
-  <p>
-    <strong>Completed:</strong>
-    <%= todo.completed %>
+  <p class="flex items-start">
+    <strong class="text-sm font-semibold text-gray-500 w-32 flex-shrink-0">Completed:</strong>
+    <span class="text-gray-900">
+      <% if todo.completed %>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">✅ Complete</span>
+      <% else %>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">⏰ Pending</span>
+      <% end %>
+    </span>
   </p>
 
-  <p>
-    <strong>Priority:</strong>
-    <%= todo.priority %>
+  <p class="flex items-start">
+    <strong class="text-sm font-semibold text-gray-500 w-32 flex-shrink-0">Priority:</strong>
+    <span class="text-gray-900"><%= todo.priority %></span>
   </p>
 
-    <p>
-    <strong>Project:</strong>
-    <%= link_to todo.project.name, project_path(todo.project) %>
+  <p class="flex items-start">
+    <strong class="text-sm font-semibold text-gray-500 w-32 flex-shrink-0">Project:</strong>
+    <span><%= link_to todo.project.name, project_path(todo.project), class: "text-blue-600 hover:text-blue-800 font-medium hover:underline transition-colors" %></span>
   </p>
-
 </div>

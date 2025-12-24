@@ -39,3 +39,5 @@
 
 # Ignore DB
 *.sqlite3
+/app/assets/builds/*
+!/app/assets/builds/.keep

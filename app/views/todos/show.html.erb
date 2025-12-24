@@ -1,10 +1,15 @@
-<p style="color: green"><%= notice %></p>
+<p class="text-green-600 font-medium mb-4"><%= notice %></p>
 
-<%= render @todo %>
+<div class="max-w-4xl mx-auto">
+  <%= render @todo %>
 
-<div>
-  <%= link_to "Edit this todo", edit_todo_path(@todo) %> |
-  <%= link_to "Back to todos", todos_path %>
+  <div class="mt-8 flex items-center justify-between">
+    <div class="flex items-center gap-4 text-sm">
+      <%= link_to "Edit this todo", edit_todo_path(@todo), class: "text-blue-600 hover:text-blue-800 font-medium hover:underline transition-colors" %>
+      <span class="text-gray-400">|</span>
+      <%= link_to "Back to todos", todos_path, class: "text-blue-600 hover:text-blue-800 font-medium hover:underline transition-colors" %>
+    </div>
 
-  <%= button_to "Destroy this todo", @todo, method: :delete %>
+    <%= button_to "Destroy this todo", @todo, method: :delete, class: "bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-lg shadow-sm hover:shadow-md transition-all", data: { turbo_confirm: "Are you sure?" } %>
+  </div>
 </div>

@@ -1,7 +1,11 @@
-<h1>Projects</h1>
+<div class="max-w-4xl mx-auto">
+  <h1 class="text-4xl font-bold text-gray-900 mb-8">Projects</h1>
 
-<ul>
+  <ul class="space-y-3">
     <% @projects.each do |project| %>
-        <li><%= link_to project.name, project_path(project) %></li>
+      <li class="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md hover:border-gray-300 transition-all">
+        <%= link_to project.name, project_path(project), class: "block px-6 py-4 text-lg font-semibold text-gray-800 hover:text-blue-600 transition-colors" %>
+      </li>
     <% end %>
-</ul>
+  </ul>
+</div>
