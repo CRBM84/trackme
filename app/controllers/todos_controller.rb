@@ -3,7 +3,7 @@ class TodosController < ApplicationController
 
   # GET /todos or /todos.json
   def index
-    @todos = Todo.all
+    @todos = Todo.all #we can scope this to current_user.todos if we want user-specific todos
   end
 
   # GET /todos/1 or /todos/1.json

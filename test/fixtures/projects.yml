@@ -1,7 +1,19 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  name: MyString
+todo_one:
+  name: "Write report"
+  description: "Prepare initial draft"
+  project: project_one
+  completed: false
 
-two:
-  name: MyString
+todo_two:
+  name: "Test feature"
+  description: "Unit tests for new feature"
+  project: project_two
+  completed: false
+
+todo_three:
+  name: "Deploy"
+  description: "Deploy to staging"
+  project: project_one
+  completed: true

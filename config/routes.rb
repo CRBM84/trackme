@@ -1,15 +1,11 @@
 Rails.application.routes.draw do
+  get "registrations/new"
+  get "registrations/create"
+  resource :session
+  resources :passwords, param: :token
   resources :todos
-
-  resources :projects # abstraction that creates the routes below: 
-  # get "/projects", to: "projects#index"
-  # get "/projects/new", to: "projects#new", as: "new_project"
-  # get "/projects/:id", to: "projects#show", as: "project"
-  # get "/projects/:id/edit", to: "projects#edit", as: "edit_project"
-  # post "/projects", to: "projects#create"
-  # patch "/projects/:id", to: "projects#update"
-  # delete "/projects/:id", to: "projects#destroy"
-
+  resources :projects
+  resource :registration, only: [:new, :create]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -22,4 +18,5 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  root "todos#index"
 end

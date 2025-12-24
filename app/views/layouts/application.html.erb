@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Trackme" %></title>
+    <title><%= content_for(:title) || "TrackMe" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -22,16 +22,50 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-gray-50 min-h-screen">
-    <% if flash[:notice] %>
-      <div class="fixed top-4 right-4 z-50 animate-fade-in">
-        <p class="bg-emerald-500 text-white px-6 py-3 rounded-lg shadow-lg font-medium">
-          <%= flash[:notice] %>
-        </p>
+  <body class="bg-gray-50 flex flex-col min-h-screen">
+  <header class="fixed top-0 left-0 right-0 h-16 bg-white/80 backdrop-blur-md border-b border-gray-200 z-50">
+    <div class="max-w-5xl mx-auto h-full px-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-200">
+          <span class="text-white font-bold text-lg">T</span>
+        </div>
+        <span class="font-bold text-xl text-gray-900 tracking-tight">TrackMe</span>
       </div>
-    <% end %>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <%= yield %>
+      
+      <div class="text-sm font-medium text-gray-500">
+        <%= Current.user.email_address if Current.user %>
+      </div>
     </div>
-  </body>
+  </header>
+
+  <main class="flex-grow pt-24 pb-32 px-4 container mx-auto max-w-5xl">
+    <%= yield %>
+  </main>
+
+  <footer class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+    <div class="bg-gray-900/90 backdrop-blur-lg px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-8 border border-white/10">
+      
+      <%# Home Button %>
+      <%= link_to root_path, class: "group flex flex-col items-center gap-1" do %>
+        <div class="p-2 rounded-xl group-hover:bg-gray-800 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-400 group-hover:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+        </div>
+        <span class="text-[10px] uppercase tracking-widest text-gray-400 font-bold group-hover:text-white">Home</span>
+      <% end %>
+
+      <%# Logout Button %>
+      <%= button_to session_path, method: :delete, class: "group flex flex-col items-center gap-1 bg-transparent border-none cursor-pointer" do %>
+        <div class="p-2 rounded-xl group-hover:bg-red-500/20 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-400 group-hover:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+        </div>
+        <span class="text-[10px] uppercase tracking-widest text-gray-400 font-bold group-hover:text-white">Logout</span>
+      <% end %>
+
+    </div>
+  </footer>
+</body>
 </html>

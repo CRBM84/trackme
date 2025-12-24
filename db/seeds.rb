@@ -1,16 +1,23 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
-
+# Clear existing data to prevent duplicates (Idempotent-ish)
 Todo.destroy_all
 Project.destroy_all
+Group.destroy_all
+User.destroy_all
 
+puts "Creating Groups..."
+# 1. Create Groups
+family_group = Group.create!(name: "Family")
+work_group = Group.create!(name: "Dev Team")
+
+# 2. Create Default User (assigned to a group)
+admin = User.create!(
+  email_address: "admin@example.com",
+  password: "password123",
+  password_confirmation: "password123",
+  group: family_group # Assigning to the first group
+)
+
+puts "Creating Projects..."
 projects = Project.create!([
   { name: "Personal", active: true },
   { name: "Work", active: true },
@@ -46,10 +53,19 @@ todos_data = [
   { name: "Deploy first version", description: "Render or Fly.io", completed: false, priority: 3 }
 ]
 
+puts "Creating Todos..."
 todos_data.each_with_index do |todo, index|
+  # We associate each todo with a project AND the family_group
   Todo.create!(
-    todo.merge(project: projects[index / 3])
+    todo.merge(
+      project: projects[index / 3], 
+      group: family_group
+    )
   )
 end
 
-puts "Seeded #{Project.count} projects and #{Todo.count} todos 🌱"
+puts "✅ Seeded:"
+puts "- #{Group.count} groups"
+puts "- #{User.count} users"
+puts "- #{Project.count} projects"
+puts "- #{Todo.count} todos"

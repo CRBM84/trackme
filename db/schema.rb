@@ -10,12 +10,27 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_24_081239) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_24_114922) do
+  create_table "groups", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "projects", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "active", default: true, null: false
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
   create_table "tdodos", force: :cascade do |t|
@@ -33,8 +48,23 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_24_081239) do
     t.boolean "completed", default: false, null: false
     t.integer "priority", default: 1, null: false
     t.integer "project_id", null: false
+    t.integer "group_id", null: false
+    t.index ["group_id"], name: "index_todos_on_group_id"
     t.index ["project_id"], name: "index_todos_on_project_id"
   end
 
+  create_table "users", force: :cascade do |t|
+    t.string "email_address", null: false
+    t.string "password_digest", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "group_id", null: false
+    t.index ["email_address"], name: "index_users_on_email_address", unique: true
+    t.index ["group_id"], name: "index_users_on_group_id"
+  end
+
+  add_foreign_key "sessions", "users"
+  add_foreign_key "todos", "groups"
   add_foreign_key "todos", "projects"
+  add_foreign_key "users", "groups"
 end
