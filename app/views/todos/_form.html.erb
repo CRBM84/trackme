@@ -19,6 +19,21 @@
   <div>
     <%= form.label :description, style: "display: block" %>
     <%= form.textarea :description %>
+  </div>  
+  
+  <div>
+    <%= form.label :completed, style: "display: block" %>
+    <%= form.check_box :completed %>
+  </div>
+
+  <div>
+    <%= form.label :priority, style: "display: block" %>
+    <%= form.number_field :priority %>
+  </div>
+
+  <div>
+    <%= form.label :project_id, "Associated Project", style: "display: block" %>
+    <%= form.collection_select :project_id, Project.all, :id, :name, prompt: "Select a project" %>
   </div>
 
   <div>

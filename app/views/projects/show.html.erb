@@ -1,6 +1,18 @@
 <h1>
     <%= @project.name %>
 </h1>
-<p>
-    Placeholder for project details.....
-</p>
+
+<ul>
+    <% @project.todos.each do |todo| %>
+        <li>
+            <%= link_to todo.name, todo_path(todo) %>
+            <% if todo.completed %>  ✅ 
+            <% else %>  ⏰
+            <% end %>
+        </li>
+
+    <% end %>
+</ul>
+
+
+<%= button_to "Delete Project", project_path(@project), method: :delete  %>
